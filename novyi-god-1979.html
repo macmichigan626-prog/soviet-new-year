@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>До Нового года осталось 15 минут</title>
+<meta name="claude:search" content="Интерактивная новелла о встрече 1979 года в советской квартире для урока истории. Класс осматривает комнату, собирает стол, наряжает ёлку, переключает телевизор и слушает куранты. Оформление в духе старых новогодних открыток.">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#120b08;font-family:Georgia,'Times New Roman',serif;color:#2b160d}
+#st{position:absolute;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;background:#1d110b;user-select:none}
+#st>svg{position:absolute;left:0;top:0}
+button{font:bold 25px Georgia,serif;cursor:pointer;border:3px solid #6d1712;border-radius:6px;padding:9px 18px;background:#a8251c;color:#fff0c9;box-shadow:0 4px 0 #4d0f0b}
+button:hover{background:#c4362a;transform:translateY(-1px)}
+button.ok{background:#1f4a35;border-color:#12301f}
+#hud{z-index:5;position:absolute;left:0;top:0;width:1600px;height:84px;display:flex;align-items:center;gap:22px;padding:0 20px;box-sizing:border-box;background:linear-gradient(#140a06ee,#140a0600);color:#ffe7ae;font-size:27px}
+#hud b{font-style:italic;font-size:31px;flex:1}
+#hud button{font-size:20px;padding:6px 14px}
+#dlg{position:absolute;left:20px;right:20px;bottom:12px;display:flex;gap:20px;padding:16px 22px 20px;background:#fbeecbf7;border:5px double #8c1f17;border-radius:12px;box-shadow:0 8px 40px #000a;animation:up .35s}
+#dlg .p{width:130px;text-align:center;font:bold italic 23px Georgia;color:#8c1f17;flex:none}
+#dlg .t{flex:1}
+#dlg p{margin:0 0 10px;font-size:27px;line-height:1.32}
+#dlg .f{font-size:25px;background:#fff8e2;border-left:7px solid #1f4a35;padding:8px 14px}
+#dlg .f b{color:#1f4a35}
+.o{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.o button svg{vertical-align:middle}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+.hot{cursor:pointer}.hot:hover{filter:drop-shadow(0 0 12px #ffe27a) brightness(1.15)}
+.ping{animation:ping 1.6s infinite}@keyframes ping{50%{opacity:.25}}
+.fl{animation:fall linear infinite}@keyframes fall{from{transform:translateY(0)}to{transform:translateY(320px)}}
+.lamp{animation:tw 1.4s infinite alternate}@keyframes tw{to{opacity:.3}}
+.pop{animation:pop .5s}@keyframes pop{from{opacity:0;transform:translateY(-30px)}}
+.full{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#ffedc0}
+#film{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#0000 55%,#1a0a0299),repeating-linear-gradient(0deg,#0000 0 3px,#3a1c0012 3px 4px);animation:flk .23s infinite}
+@keyframes flk{50%{opacity:.88}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="st"></div>
+<script>
+const st=document.getElementById('st'),$=i=>document.getElementById(i);
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);st.style.transform=`scale(${k})`;st.style.left=(innerWidth-1600*k)/2+'px';st.style.top=(innerHeight-900*k)/2+'px'}
+addEventListener('resize',fit);
+const R=(x,y,w,h,f,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${e}/>`;
+const C=(x,y,r,f,e='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${e}/>`;
+const P=(d,f,e='')=>`<path d="${d}" fill="${f}" ${e}/>`;
+const T=(x,y,s,t,f='#fff0c9',e='')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f}" text-anchor="middle" font-family="Georgia" ${e}>${t}</text>`;
+
+/* звук */
+let AC,snd=true;
+function tone(f,d,v=.1,type='sine',when=0){if(!snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+when;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const click=()=>tone(180,.07,.2,'square'),good=()=>{tone(660,.25);tone(880,.4,.08,'sine',.12)},bell=()=>[220,440,523,659,1046].forEach((f,i)=>tone(f,2.2,.16/(i+1)));
+let tickN=0;setInterval(()=>{if(S.on&&!S.end)tone(tickN++%2?1500:1900,.025,.025,'square')},1000);
+
+/* персонажи */
+const WHO={b:['Бабушка Зина','#cfcac0','#6b3f72'],m:['Мама Люда','#7a3b1d','#b8332a'],p:['Папа Витя','#3a2a1c','#35617a'],k:['Костя, 16 лет','#a8682a','#2f6b47'],n:['Рассказчик','',''],c:['Кот Барсик','','']};
+function face(w){let s='';if(w=='n')s=C(60,60,52,'#1f4a35')+C(60,60,40,'#fbeecb')+P('M60 30V60L80 72','none','stroke="#8c1f17" stroke-width="7"');
+else if(w=='c')s=P('M20 30L42 50H78L100 30L98 80Q60 125 22 80Z','#c9772c')+C(43,70,7,'#274a1c')+C(77,70,7,'#274a1c')+P('M53 85h14l-7 8z','#7a2d22')+P('M5 80L40 88M5 100L40 94M115 80L80 88M115 100L80 94','none','stroke="#5a3214" stroke-width="2"');
+else{const[,h,d]=WHO[w];s=P('M12 130Q18 88 60 88T108 130Z',d)+(w=='m'?C(60,48,40,h):'')+(w=='b'?C(60,14,16,h):'')+C(60,56,32,'#f0c39c')+P('M28 50Q30 16 62 20T92 50Q70 30 28 50Z',h)+C(49,56,4,'#2b160d')+C(72,56,4,'#2b160d')+P('M48 71Q60 81 73 71','none','stroke="#8c2a1c" stroke-width="3"')+(w=='b'?P('M39 56a10 10 0 1020 0a10 10 0 10-20 0M62 56a10 10 0 1020 0a10 10 0 10-20 0','none','stroke="#555" stroke-width="2"'):'')+(w=='p'?P('M46 70Q60 62 76 70Q60 74 46 70Z',h):'')}
+return `<svg width="120" height="130" viewBox="0 0 120 130">${s}</svg>`}
+
+/* ёлочные игрушки */
+const ball=c=>C(0,4,20,c)+R(-6,-20,12,7,'#e8c768')+C(-7,-3,5,'#fff8');
+const TOYS={
+cosm:['Космонавт',C(0,-10,13,'#eee')+C(0,-10,8,'#f0c39c')+R(-12,2,24,22,'#e8e8e0',' rx="7"')+T(0,-18,8,'СССР','#b00'),'После полёта Гагарина в 1961 году на ёлках поселились стеклянные космонавты и ракеты. Космос был мечтой целой страны.'],
+rock:['Ракета',P('M0-24Q14-6 9 18H-9Q-14-6 0-24Z','#c9d6de')+P('M-9 6L-18 24L-7 18M9 6L18 24L7 18','#c0271d')+C(0,-4,5,'#2f6b9a'),'Первый спутник запустили в 1957 году, и вскоре космическая тема добралась до открыток и игрушек.'],
+corn:['Кукуруза',P('M0-24Q17 0 0 24Q-17 0 0-24Z','#f2c22d')+P('M0 26Q-24 14-15-8Q-4 8 0 26Q24 14 15-8Q4 8 0 26Z','#4c8a3a'),'Стеклянная кукуруза — привет из хрущёвского времени: «царицу полей» тогда прославляли повсюду, даже на ёлке.'],
+moroz:['Дед Мороз',P('M-18 24L0-14L18 24Z','#c0271d')+C(0,-10,10,'#f0c39c')+P('M-10-8Q0 20 10-8Z','#fff')+P('M-12-14L0-30L12-14Z','#c0271d'),'Фигурку Деда Мороза под ёлкой часто делали из папье-маше и ваты. Её берегли десятилетиями и передавали детям.'],
+sneg:['Снегурочка',P('M-17 24L0-12L17 24Z','#73bde0')+C(0,-10,10,'#f6d0b0')+P('M-11-16L0-27L11-16Z','#eefaff')+P('M8-8Q18 4 12 18','none','stroke="#e8b84b" stroke-width="5"'),'Снегурочка прославилась по пьесе Островского 1873 года, а постоянной спутницей Деда Мороза на ёлках стала с 1937 года. У западного Санты такой внучки нет.'],
+house:['Домик',R(-15,-4,30,26,'#d9822b')+P('M-20-2L0-24L20-2Z','#f4f4f4')+R(-6,6,12,16,'#5a2b16'),'Многие игрушки крепились не на нитке, а на прищепке: так домик или свечка стоят на ветке ровно.'],
+cone:['Шишка',P('M0-22Q20-6 0 24Q-20-6 0-22Z','#9a6a3a')+P('M-10-6L0 0L10-6M-9 6L0 12L9 6','none','stroke="#f5e6c0" stroke-width="3"'),'Игрушки заворачивали в вату и газету и хранили в коробке на антресолях. Открыть её — отдельный праздник.'],
+ball:['Красный шар',ball('#c0271d'),'Открытки с ёлкой и курантами отправляли пачками — родне, друзьям, бывшим одноклассникам. Почта перед праздником работала на износ.']};
+const TOPS={star:['Красная звезда',P('M0-34L9-10L34-10L14 6L22 31L0 16L-22 31L-14 6L-34-10L-9-10Z','#d9261c','stroke="#ffd45a" stroke-width="3"')],spire:['Стеклянная пика',P('M0-44L8-8L0 0L-8-8Z','#e8c768')+C(0,10,14,'#c0271d')]};
+const icon=s=>`<svg width="40" height="40" viewBox="-30 -32 60 62">${s}</svg>`;
+
+/* квартира */
+function room(){
+let wall='';for(let x=20;x<1600;x+=70)for(let y=40;y<620;y+=80)wall+=C(x+(y%160?35:0),y,6,'#d9a35b','opacity=".35"')+C(x+(y%160?35:0),y,14,'none','stroke="#d9a35b" opacity=".2"');
+let floor='';for(let x=-200;x<1800;x+=90)floor+=P(`M${x} 900L${x+200} 620`,'none','stroke="#3d2012" stroke-width="3"');
+let snow='';for(let i=0;i<70;i++)snow+=C(485+Math.random()*230,-220+Math.random()*320,1+Math.random()*3,'#fff',`class="fl" style="animation-duration:${3+Math.random()*4}s;animation-delay:-${Math.random()*6}s"`);
+let orn='';for(let i=0;i<4;i++)orn+=P(`M225 ${155+i*25}L${385-i*35} 275L225 ${395-i*25}L${65+i*35} 275Z`,['#7b1512','#e3b25a','#1f4a35','#b8332a'][i]);
+let glass='';for(let y of[245,335])for(let x=1125;x<1310;x+=45)glass+=P(`M${x-14} ${y-34}h28l-8 22v14h8v6h-28v-6h8v-14z`,'#cfeeff','opacity=".8"');
+const hot=(k,s)=>`<g class="hot" data-k="${k}">${s}</g>`;
+return `<svg id="room" width="1600" height="900" viewBox="0 0 1600 900">
+<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd978" stop-opacity=".55"/><stop offset="1" stop-color="#ffd978" stop-opacity="0"/></radialGradient><clipPath id="win"><rect x="485" y="115" width="230" height="260"/></clipPath></defs>
+${R(0,0,1600,620,'#8a5a32')}${wall}${R(0,620,1600,280,'#6b3a1f')}${floor}${R(0,612,1600,14,'#3d2012')}
+${hot('carpet',R(30,120,390,320,'#8c1f17','stroke="#e3b25a" stroke-width="10"')+R(52,142,346,276,'none','stroke="#e3b25a" stroke-width="6" stroke-dasharray="14 8"')+orn)}
+${R(30,450,400,110,'#2f5a46','rx="30"')}${R(20,520,420,90,'#1f4a35','rx="18"')}
+${hot('cat',P('M290 522Q295 470 345 478Q405 488 390 522Z','#c9772c')+C(300,488,25,'#d98a3a')+P('M278 475l4-28l18 20M305 466l20-18l0 28','#d98a3a')+P('M288 488q6 5 12 0M306 488q6 5 12 0','none','stroke="#3a1c0a" stroke-width="3"')+P('M385 515q45 0 20-40','none','stroke="#c9772c" stroke-width="12" stroke-linecap="round"'))}
+${hot('window',R(475,105,250,280,'#f0e0b8')+R(485,115,230,260,'#10264a')+`<g clip-path="url(#win)">${P('M485 290h60v-40h55v70h40v-100h75v160H485z','#1d3458')+[[500,310],[520,335],[565,275],[660,245],[690,270],[665,320],[615,340]].map(p=>R(...p,9,13,'#ffd45a')).join('')+snow}</g>`+P('M600 115V375M485 220H715','none','stroke="#f0e0b8" stroke-width="9"'))}
+${P('M455 95Q520 130 475 260Q460 340 490 400H450Z','#9c2a20')}${P('M745 95Q680 130 725 260Q740 340 710 400H750Z','#9c2a20')}${R(440,85,320,18,'#4a2414')}
+${hot('radio',R(470,455,200,110,'#5a2e14','rx="10"')+R(486,472,110,56,'#d9bd82')+[500,515,530,545,560,575].map(x=>R(x,478,5,44,'#7a5a30')).join('')+C(635,485,14,'#e8d5a0')+C(635,528,14,'#e8d5a0')+R(490,540,100,12,'#9fc4a0')+R(490,565,10,50,'#3d2012')+R(640,565,10,50,'#3d2012'))}
+${hot('cal',R(765,165,90,120,'#fdf6e0','stroke="#4a2414" stroke-width="4"')+R(765,165,90,28,'#a8251c')+T(810,186,17,'ДЕКАБРЬ')+T(810,245,52,'31','#a8251c')+T(810,272,15,'воскресенье','#333'))}
+${hot('crystal',R(1085,150,260,465,'#4f2710','rx="6"')+R(1100,170,230,200,'#a9713f')+glass+R(1100,252,230,8,'#4f2710')+R(1100,342,230,8,'#4f2710')+R(1100,390,110,200,'#6b3818')+R(1220,390,110,200,'#6b3818')+C(1195,485,7,'#e3b25a')+C(1235,485,7,'#e3b25a'))}
+${hot('phone',R(1400,255,150,12,'#4f2710')+R(1435,218,80,37,'#b8332a','rx="14"')+P('M1422 218Q1475 175 1528 218','none','stroke="#7b1512" stroke-width="17" stroke-linecap="round"')+C(1475,237,13,'#f4e4bb'))}
+${hot('tv',R(1380,350,200,155,'#4a2815','rx="14"')+R(1394,364,135,122,'#8fb3b8','rx="24"')+C(1555,390,12,'#d9bd82')+C(1555,430,12,'#d9bd82')+P('M1430 350L1395 300M1490 350L1535 295','none','stroke="#bbb" stroke-width="4"')+T(1461,432,18,'РУБИН','#24484d'))}
+${R(1390,505,180,20,'#6b3818')}${R(1405,525,12,95,'#3d2012')}${R(1545,525,12,95,'#3d2012')}
+<g id="tree">${R(918,540,24,60,'#5a3214')}${P('M880 600h100l15 22H865z','#a8251c')}${[[420,570,160],[330,480,135],[245,385,108],[160,300,82],[110,215,52]].map(([a,b,w],i)=>P(`M930 ${a}L${930+w} ${b}Q${930+w/2} ${b-22} 930 ${b}Q${930-w/2} ${b-22} ${930-w} ${b}Z`,i%2?'#24583c':'#1c4a32')).join('')}</g>
+<g id="deco"></g><g id="table"></g>${C(930,340,380,'url(#glow)','pointer-events="none"')}</svg>`}
+
+/* общий каркас */
+let S;
+function init(){S={min:45,seen:{},n:0,on:false,end:false,pick:{},toys:[],top:'',gar:false,tv:{},ch:0};
+st.innerHTML=room()+`<div id="hud"><svg id="clk" width="70" height="70" viewBox="-35 -35 70 70"></svg><span id="tm"></span><b id="ttl"></b><span id="cnt"></span><button id="snd">Звук: вкл.</button><button id="rs">Сначала</button></div><div id="ov"></div><div id="box"></div><div id="film"></div>`;
+$('snd').onclick=()=>{snd=!snd;$('snd').textContent='Звук: '+(snd?'вкл.':'выкл.')};
+$('rs').onclick=()=>{click();init()};
+$('room').onclick=e=>{const g=e.target.closest('[data-k]');if(g&&S.ep==1)look(g.dataset.k)};
+clock();title()}
+function clock(){const m=S.min%60,a=m*6,h=(m?11:12)*30+m/2;let s=C(0,0,33,'#fdf1cf','stroke="#e3b25a" stroke-width="3"');for(let i=0;i<12;i++)s+=R(-1,-30,2,5,'#333',`transform="rotate(${i*30})"`);
+$('clk').innerHTML=s+R(-2,-18,4,20,'#2b160d',`transform="rotate(${h})"`)+R(-1.5,-28,3,30,'#a8251c',`transform="rotate(${a})"`);$('tm').textContent=m?'23:'+m:'00:00'}
+function say(w,text,opts=[],fact=''){if(fact){const k=fact.slice(0,30);if(!S.seen[k]){S.seen[k]=1;S.n++}}
+$('cnt').textContent='Открытий: '+S.n;
+$('box').innerHTML=`<div id="dlg"><div class="p">${face(w)}<br>${WHO[w][0]}</div><div class="t"><p>${text}</p>${fact?`<p class="f"><b>А вы знали?</b> ${fact}</p>`:''}<div class="o"></div></div></div>`;
+const o=$('box').querySelector('.o');opts.forEach(([l,fn,c])=>{const b=document.createElement('button');b.innerHTML=l;if(c)b.className=c;b.onclick=()=>{click();fn()};o.appendChild(b)})}
+function head(n,name,min){S.ep=n;S.on=true;S.min=min;clock();$('ttl').textContent=n+'. '+name;$('ov').innerHTML='';good()}
+function title(){$('ttl').textContent='';$('cnt').textContent='';
+$('ov').innerHTML=`<div class="full" style="background:#10203ad9"><div style="border:10px double #e3b25a;padding:36px 80px;background:#8c1f17;box-shadow:0 0 90px #000"><div style="font-size:30px">31 декабря 1978 года. Где-то в Советском Союзе.</div><h1 style="font:italic bold 76px/1.15 Georgia;margin:24px 0;text-shadow:4px 4px #4d0f0b">До Нового года<br>осталось 15 минут</h1><p style="font-size:28px">За окном метель. На кухне пахнет мандаринами.<br>Семья ещё ничего не успела. Вся надежда на вас.</p><button class="ok" id="go" style="font-size:34px">Войти в квартиру</button></div></div>`;
+$('go').onclick=()=>{click();ep1()}}
+
+/* 1. машина времени */
+const LOOK={
+carpet:['m','Ковёр на стене! Мы за ним стояли в очереди и отмечались по списку.','Ковёр на стене грел, глушил шум от соседей и показывал достаток. Ходить по такой красоте? Ни в коем случае.'],
+crystal:['b','Хрусталь руками не трогать. Он для гостей. Гости его тоже пусть не трогают.','Хрусталь в серванте был и украшением, и «вложением денег». Из шкафа его торжественно доставали по большим праздникам.'],
+radio:['p','Радиола: приёмник и проигрыватель в одном корпусе. Весит почти как Костя, зато поёт лучше.','Журнал «Кругозор» с 1964 года выходил с гибкими пластинками: синие листочки вынимали из номера и слушали.'],
+tv:['k','Почему я всегда переключаю? — Потому что ты младший. Встал и щёлкнул.','Цветной телевизор был дорогой покупкой, и многие семьи встречали Новый год с чёрно-белым. Каналы щёлкали ручкой на корпусе.'],
+cal:['b','Последний листок! Оторвём — и год кончился.','На обороте листков отрывного календаря печатали рецепты, советы и заметки о датах. Календарь читали, как маленькую газету.'],
+window:['n','Метель, а в соседних домах горят одинаковые окна.','Та зима запомнилась страшным холодом: в Москве под новый, 1979 год было ниже −35 °C. Кое-где не справлялось отопление.'],
+phone:['m','Алло! С наступающим! Что? Горошек есть?!','Домашний телефон был не у всех: очереди на установку могли тянуться годами. Звонить шли к соседям или в автомат за двушку.'],
+cat:['c','Мрр. (Перевод: дождик с ёлки я всё равно съем.)','']};
+function ep1(){head(1,'Машина времени',45);const found={};
+window.look=k=>{const[w,t,f]=LOOK[k];if(k!='cat')found[k]=1;click();const n=Object.keys(found).length;say(w,t,n>=4?[['Пора на кухню!',ep2,'ok']]:[],f)};
+say('n','Машина времени сработала: вы в гостях у нашей семьи, на дворе 1978-й. Разувайтесь, тапочки у двери. Осмотритесь! <br><i>Нажимайте на предметы в комнате: найдите хотя бы четыре.</i>')}
+
+/* 2. стол */
+const FOOD={
+oliv:['Оливье','m','Для оливье нужны горошек и колбаса. Горошек я припрятала ещё в октябре. А колбаса?',[
+['Отстоять очередь за «Докторской»','doc','Два часа — и победа! Номер очереди, записанный на ладони, отмывается до сих пор.','«Докторскую» колбасу придумали в 1936 году как диетический продукт. К 1970-м за ней ездили в Москву из соседних городов.'],
+['Заменить варёной курицей','kur','Бабушка объявила это «почти дореволюционным рецептом». Семья не спорит с бабушкой.','Салат придумал в XIX веке повар Люсьен Оливье, хозяин московского «Эрмитажа». Там были рябчики, а колбаса — уже советская замена.']]],
+mand:['Мандарины','k','Мандарины! Без них не считается. В гастрономе «выбросили», очередь огибает дом.',[
+['Встать в очередь','q','Вам достался килограмм и новая лучшая подруга из очереди. Она придёт в гости. С мужем.','«Выбросили» значило «неожиданно пустили в продажу». Люди носили с собой сетку-авоську — на авось что-нибудь попадётся.'],
+['Позвонить тёте Гале из гастронома','q','Тётя Галя вынесла пакет с чёрного хода. Теперь Костя должен подтянуть её сына по физике.','Это называлось «по блату». Нужные знакомства порой значили больше, чем деньги: купить мало, надо ещё «достать».'],
+['Нарисовать мандарины','draw','Получилось красиво. Пахнут гуашью. Папа всё равно пытался один почистить.','Мандарины из Абхазии и Грузии созревали как раз к декабрю. Поэтому их запах и стал запахом Нового года.']]],
+spr:['Шпроты','p','Шпроты... Есть у меня одна банка. Неприкосновенная.',[
+['Взять банку из заказа','spr','Заказ с работы: шпроты, горошек и в нагрузку пачка перловки. Перловка будет жить вечно.','Предприятия раздавали перед праздниками продуктовые «заказы». В набор к дефициту часто добавляли то, что никто не брал.'],
+['Заменить килькой в томате','kil','Гости сделали вид, что не заметили. Кот заметил и одобрил.','Рижские шпроты были праздничным деликатесом: банку могли месяцами беречь именно для новогоднего стола.']]],
+champ:['Шампанское','p','Шампанское тёплое! Холодильник занят холодцом. Что делаем?',[
+['Вывесить за окно в авоське','ice','За окном мороз. Бутылка превратилась в снаряд. Папа греет её, как младенца.','Авоська за форточкой служила зимой вторым холодильником: там висели пельмени, мясо и масло.'],
+['Подвинуть холодец на балкон','cold','Идеально. Холодец на балконе чувствует себя как дома и застывает с гордостью.','«Советское шампанское» с 1937 года стали выпускать по ускоренной технологии, чтобы игристое вино было доступно не только избранным.']]]};
+function drawTable(){const p=S.pick;let s=R(1085,585,310,14,'#f6efdc')+P('M1090 598h300l15 75q-20 18-42 0q-20 18-42 0q-20 18-42 0q-20 18-42 0q-20 18-42 0q-20 18-42 0q-20 18-42 0z','#f6efdc')+P('M1095 620h290','none','stroke="#a8251c" stroke-width="7" stroke-dasharray="12 6"');
+if(p.oliv){s+=P('M1098 548h85q-5 40-42 40t-43-40z','#cfeeff')+P('M1102 548q38-35 77 0z','#f1e3a6');for(let i=0;i<9;i++)s+=C(1115+i*6.5,542-(i%3)*5,4,p.oliv=='doc'?(i%2?'#5a9a3a':'#e58a86'):(i%2?'#5a9a3a':'#f8f0e0'))}
+if(p.mand)for(const[x,y]of[[1205,575],[1235,575],[1220,550]])s+=C(x,y,16,'#f28c18',p.mand=='draw'?'stroke="#222" stroke-width="3" stroke-dasharray="5 3"':'')+P(`M${x} ${y-15}q10-10 15-3q-8 8-15 3`,'#3d7a32');
+if(p.spr){s+=R(1256,562,64,24,p.spr=='kil'?'#b8332a':'#e3b25a','rx="10"')+T(1288,579,13,p.spr=='kil'?'КИЛЬКА':'ШПРОТЫ','#2b160d')}
+if(p.champ)s+=P('M1340 585V525q0-10 10-24v-30h14v30q10 14 10 24v60z','#1e4a2a')+R(1349,462,16,18,'#e8c768')+R(1340,532,34,28,'#f4e4bb')+(p.champ=='ice'?C(1340,515,5,'#fff')+C(1372,545,6,'#fff')+C(1350,570,4,'#fff'):'');
+$('table').innerHTML=`<g transform="translate(0,-58)">${s}</g>`}
+function ep2(){head(2,'Дефицит особого назначения',48);drawTable();shop('m','Пока режем — расскажу, как я всё это добывала. Воспоминания свежие: с утра ещё ноги гудят. Что ставим на стол?')}
+function shop(w,t){const left=Object.keys(FOOD).filter(k=>!S.pick[k]);
+if(!left.length)return say('b','Стол накрыт! В наше время это называлось не «приготовить», а «достать». Теперь ёлка.',[['К ёлке!',ep3,'ok']]);
+say(w,t,left.map(k=>[FOOD[k][0],()=>{const[,who,q,o]=FOOD[k];say(who,q,o.map(([l,v,r,f])=>[l,()=>{S.pick[k]=v;drawTable();good();say('n',r,[['Дальше',()=>shop('m','Отлично. Что ещё на стол?'),'ok']],f)}]))}]))}
+
+/* 3. ёлка */
+const SLOTS=[[930,245],[900,295],[962,310],[925,360],[862,372],[1000,380],[895,430],[968,445],[842,472],[1018,478],[930,505],[880,545],[985,548]];
+function drawTree(){let s='';if(S.gar){const cl=['#ffdc4a','#ff5a3c','#6fe08a','#6cc4ff'];[[890,975,265],[855,1010,355],[830,1035,440],[790,1070,525]].forEach(([a,b,y],j)=>{s+=P(`M${a} ${y}Q930 ${y+55} ${b} ${y}`,'none','stroke="#10240f" stroke-width="3"');for(let i=0;i<8;i++){const t=(i+.5)/8;s+=C(a+(b-a)*t,y+110*t*(1-t),7,cl[(i+j)%4],`class="lamp" style="animation-delay:${i*.2}s;filter:drop-shadow(0 0 7px ${cl[(i+j)%4]})"`)}})}
+S.toys.forEach((k,i)=>s+=`<g transform="translate(${SLOTS[i]})"><g class="pop">${TOYS[k][1]}</g></g>`);
+if(S.top)s+=`<g transform="translate(930,${S.top=='star'?112:118})">${TOPS[S.top][1]}</g>`;$('deco').innerHTML=s}
+const elkaBtns=()=>Object.keys(TOYS).map(k=>[icon(TOYS[k][1])+' '+TOYS[k][0],()=>{if(S.toys.length<13){S.toys.push(k);drawTree();good()}decorate(TOYS[k][2])},'ok']);
+function decorate(f){const n=S.toys.length;say('b',n<6?`Вешайте игрушки! Уже ${n} из минимум 6.`:n<13?'Красота! Можно ещё, а можно переходить к верхушке.':'Всё, веток больше нет. Ёлка просит пощады.',[...elkaBtns(),...(n>=6?[['Верхушка →',topper]]:[])],f)}
+function ep3(){head(3,'Ёлка с историей',51);say('b','В моём детстве ёлку одно время вообще не одобряли: считали пережитком. А потом — раз! — и снова можно.',[['Достать коробку с антресолей',()=>decorate('В декабре 1935 года в «Правде» вышла статья Павла Постышева с призывом вернуть детям ёлку. Уже через несколько дней по стране открылись ёлочные базары.'),'ok']],'Ёлку привезли с ёлочного базара: папа нёс её в трамвае и извинялся перед каждым пассажиром.')}
+function topper(){say('p','Что наденем на макушку?',Object.keys(TOPS).map(k=>[icon(TOPS[k][1])+' '+TOPS[k][0],()=>{S.top=k;drawTree();good();say('p',(k=='star'?'Звезда! Как на кремлёвских башнях.':'Пика! Папа держал её два раза и один раз почти удержал.')+' Теперь гирлянда. Она опять не горит.',[['Проверить каждую лампочку',()=>lit('Через сорок лампочек нашлась та самая. Бабушка успела состариться ещё немного.')],['Доверить паяльник папе',()=>lit('Дым, запах канифоли, слово «контакт» восемь раз — и свет!')]],k=='star'?'Красная пятиконечная звезда заняла на советской ёлке место Вифлеемской. Праздник сделали светским.':'Стеклянные верхушки-пики были отличной и мирной альтернативой звезде. Хрупкой, как мир в семье во время украшения ёлки.')}]))}
+function lit(t){S.gar=true;drawTree();good();say('p',t,[['Включить телевизор',ep4,'ok']],'1 января стало выходным только с 1948 года. До этого после праздничной ночи нужно было идти на работу.')}
+
+/* 4. телевизор */
+const TV=[
+['Голубой огонёк','b','О, «Огонёк»! Космонавт пьёт чай рядом с дояркой и артистом. Сидят как у нас на кухне, только трезвее и с конфетти.','«Голубой огонёк» выходит с 1962 года. Это телевизионное кафе: гости за столиками беседуют, а между разговорами звучат номера. Название — от голубоватого света экрана.'],
+['Ирония судьбы','m','Человек после бани летит не в тот город, открывает своим ключом чужую квартиру... и там такая же мебель. Я плачу и смеюсь.','Фильм Эльдара Рязанова впервые показали 1 января 1976 года. Шутка про одинаковые дома была понятна всей стране: типовые кварталы строили повсюду.'],
+['Концерт','k','Певец в костюме с огромными лацканами поёт, не двигая ничем, кроме брови. Мощно.','Фестиваль «Песня года» проводится с 1971 года. Песни выбирали в том числе по письмам зрителей.'],
+['Настроечная таблица','p','Круги и полоски. Самая спокойная передача. Досмотрим до конца?','Телевидение не работало круглосуточно, а каналов было всего несколько. По настроечной таблице регулировали изображение.']];
+function person(x,y,c,sc=1){return `<g transform="translate(${x},${y}) scale(${sc})">${P('M-45 120Q-40 30 0 30T45 120Z',c)}${C(0,0,28,'#e8c09a')}${P('M-28-4Q-22-36 4-30T28-2Q6-18-28-4Z','#3a2418')}</g>`}
+function screen(i){let s='';if(i==0){s=R(0,0,640,360,'#24385e');for(let n=0;n<45;n++)s+=C(n*97%640,n*53%200,4,['#f2c22d','#e55','#7cd'][n%3]);s+=person(150,150,'#8a3a4a')+person(330,135,'#ddd')+person(500,150,'#2f6b47')+R(80,255,500,18,'#f6efdc')+C(230,238,14,'#3a7bd5','class="lamp"')+C(420,238,14,'#3a7bd5','class="lamp"')}
+if(i==1){s=R(0,0,640,360,'#3a4a6a');for(const x of[30,235,440]){s+=R(x,60,170,240,'#c8c2b0');for(let y=80;y<280;y+=50)for(let w=15;w<150;w+=48)s+=R(x+w,y,28,30,(w+y+x)%3?'#24385e':'#ffd45a')}s+=person(310,205,'#4a3a30',1)+R(340,260,50,40,'#6a2a1a')+R(0,315,640,45,'#eef2f5')}
+if(i==2){s=R(0,0,640,360,'#5a1420')+P('M200 0L90 360H330Z','#fff3','')+P('M440 0L310 360H550Z','#fff3')+person(320,120,'#1c1c2c',1.6)+R(358,150,8,130,'#ccc')+C(362,148,14,'#222')+T(100,80,60,'♪','#ffd45a','class="lamp"')+T(540,130,70,'♫','#ffd45a','class="lamp"')}
+if(i==3){s=R(0,0,640,360,'#999')+['#eee','#cc4','#4cc','#4b4','#b4b','#b44','#44b','#222'].map((c,n)=>R(n*80,250,80,110,c)).join('')+C(320,170,150,'#ddd','stroke="#222" stroke-width="6"')+C(320,170,80,'none','stroke="#222" stroke-width="12"')+P('M170 170H470M320 20V320','none','stroke="#222" stroke-width="4"')}
+return s}
+function tvShow(){const[n,w,t,f]=TV[S.ch];S.tv[S.ch]=1;
+$('ov').innerHTML=`<svg width="820" height="500" viewBox="0 0 820 500" style="position:absolute;left:390px;top:86px">${R(0,0,820,490,'#4a2815','rx="34" stroke="#2b160d" stroke-width="8"')}<svg x="30" y="30" width="640" height="420" viewBox="0 0 640 360" preserveAspectRatio="none"><g class="pop">${screen(S.ch)}</g></svg>${R(30,30,640,420,'none','rx="30" stroke="#2b160d" stroke-width="16"')}${C(744,110,45,'#d9bd82')}${R(739,70,10,40,'#4a2815',`transform="rotate(${S.ch*90} 744 110)"`)}${T(744,200,24,'канал '+(S.ch+1))}${[260,285,310,335,360,385].map(y=>R(705,y,80,9,'#1d0f07')).join('')}${T(350,480,22,n)}</svg>`;
+const seen=Object.keys(S.tv).length;
+say(w,t,[['Щёлк! Следующий канал',()=>{S.ch=(S.ch+1)%4;tone(3000,.25,.04,'sawtooth');tvShow()}],['Стукнуть по корпусу',()=>say('p','Бах! Изображение стало чётче. Наука бессильна это объяснить.',[['Смотреть дальше',tvShow,'ok']],'Комнатную антенну крутили всей семьёй: один держит, другой кричит «Стой, вот так хорошо!»')],...(seen>=3?[['Пора за стол!',ep5,'ok']]:[])],f)}
+function ep4(){head(4,'У телевизора',53);S.ch=0;tvShow()}
+
+/* 5. финал */
+function ep5(){head(5,'Без пяти двенадцать',55);const p=S.pick;
+const a=p.oliv=='doc'?'Оливье с «Докторской» — маму объявляют героем очереди.':'Оливье с курицей — бабушка уверяет, что так ели графы.';
+const b=p.mand=='draw'?'Нарисованные мандарины соседи приняли за современное искусство и принесли настоящие.':'Мандариновые корки уже лежат везде, даже в папином тапке.';
+const c=(p.spr=='kil'?'Килька исчезла вместе с котом.':'Шпроты исчезли первыми.')+' '+(p.champ=='ice'?'Шампанское наконец оттаяло.':'Шампанское холодное, холодец гордый.');
+say('n',`Квартира не узнаёт себя: горит гирлянда, накрыт стол, на ёлке ${S.toys.length} игрушек. ${a} ${b} ${c}`,[['Позвать всех за стол',()=>say('b','Садитесь. Проводим старый год. В нём было всякое: очереди, двойка по химии, новый ковёр. И все мы за одним столом.',[['Загадать желание',()=>say('k','Я хотел магнитофон и джинсы. А сейчас почему-то хочу, чтобы этот вечер не заканчивался.',[['Слушать куранты',chimes,'ok']],'Перед полуночью по телевизору звучало поздравление советскому народу от руководства страны. Семья замолкала, а папа уже откручивал проволоку на пробке.'),'ok']]),'ok']])}
+function chimes(){S.end=true;$('box').innerHTML='';let d='';for(let i=1;i<=12;i++){const a=i*Math.PI/6;d+=T(450+Math.sin(a)*118,358-Math.cos(a)*118,27,['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][i-1],'#ffd45a')}
+$('ov').innerHTML=`<div class="full" style="background:#0c1a36"><svg width="900" height="760" viewBox="0 0 900 760">${Array.from({length:80},(_,i)=>C(i*137%900,i*89%500-200,1+i%3,'#fff',`class="fl" style="animation-duration:${4+i%5}s"`)).join('')}${R(280,220,340,540,'#8c2a1e')}${P('M300 220L450 40L600 220Z','#1f4a35')}${P('M450 0L461 30H492L467 47L477 76L450 58L423 76L433 47L408 30H439Z','#e4271c')}${C(450,358,148,'#10203a','stroke="#ffd45a" stroke-width="10"')}${d}<g id="hand">${R(446,250,8,120,'#ffd45a','transform="rotate(-6 450 358)"')}</g>${R(445,285,10,80,'#ffd45a')}${[320,420,520].map(x=>P(`M${x} 700v-110q30-50 60 0v110z`,'#3d120c')).join('')}</svg><div id="num" style="font:bold 70px Georgia;height:90px">Тише...</div></div>`;
+[523,415,466,311,311,466,523,415].forEach((f,i)=>tone(f,1,.1,'triangle',i*.45));
+const me=S;let n=0;setTimeout(function go(){if(S!==me)return;if(n<12){n++;bell();$('num').textContent=n;if(n==12){S.min=60;clock();$('hand').firstChild.setAttribute('transform','')}setTimeout(go,n<12?1100:2200)}else card()},4200)}
+function card(){good();$('ttl').textContent='С Новым 1979 годом!';let fw='';for(const[x,y,c]of[[170,140,'#ffd45a'],[1430,190,'#ff6a4a'],[260,640,'#6fe08a'],[1370,660,'#6cc4ff']])for(let i=0;i<16;i++)fw+=C(x+Math.cos(i*.393)*90,y+Math.sin(i*.393)*90,6,c,'class="lamp"');
+let fs='';for(let i=0;i<60;i++)fs+=C(i*173%1600,i*67%600-100,2+i%3,'#fff',`class="fl" style="animation-duration:${5+i%6}s"`);
+$('ov').innerHTML=`<div class="full" style="background:#10203ae8;top:84px"><svg width="1600" height="816" style="position:absolute">${fw}${fs}</svg><div class="pop" style="position:relative;width:1100px;background:#fbeecb;color:#2b160d;border:16px solid #a8251c;outline:4px solid #e3b25a;padding:14px 40px 22px"><svg width="640" height="210" viewBox="0 0 640 210">${R(0,0,640,210,'#24406e')}${C(540,50,28,'#ffe9a0')}${P('M0 165Q160 125 320 165T640 155V210H0Z','#f4f8fb')}${P('M110 30L165 115H140L185 170H35L80 115H55Z','#1f4a35')}${C(110,28,9,'#e4271c')}${R(300,100,150,80,'#c9772c')}${P('M285 103L375 48L465 103Z','#fff')}${R(325,120,35,35,'#ffd45a')}${R(390,120,35,35,'#ffd45a')}${T(540,130,40,'1979','#fff0c9','font-weight="bold"')}</svg><h2 style="font:italic bold 54px Georgia;color:#a8251c;margin:8px 0">С Новым годом, дорогие!</h2><p style="font-size:27px;line-height:1.45;margin:0">Пусть в доме пахнет мандаринами, даже если за ними пришлось постоять.<br>Пусть бабушкины истории не кончаются, а их кто-нибудь слушает.<br>Очереди забудутся. Ковёр снимут. Телевизор заменят.<br>А тех, кто сидел с вами за одним столом, вы будете помнить всю жизнь.<br><b>Обнимите своих. У вас впереди — целая жизнь.</b></p><p style="margin:14px 0 0"><button id="home">Ещё раз взглянуть на квартиру</button> <button class="ok" id="again">Прожить вечер заново</button></p></div></div>`;
+$('again').onclick=()=>init();$('home').onclick=()=>{$('ov').innerHTML='';S.ep=5;say('b','Посидите ещё. Чай горячий, спешить уже некуда.',[['Вернуться к открытке',card],['Прожить вечер заново',init,'ok']])}}
+init();fit();
+</script>
+</body>
+</html>
